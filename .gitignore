@@ -1,0 +1,32 @@
+# Dependencies
+node_modules/
+frontend/node_modules/
+
+# Next.js build output
+.next/
+frontend/.next/
+out/
+frontend/out/
+
+# Go binaries & env
+backend/*.exe
+backend/*.exe~
+backend/.env
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+frontend/.env
+frontend/.env.local
+
+# IDE & OS
+.DS_Store
+Thumbs.db
+*.tsbuildinfo
+frontend/*.tsbuildinfo
+
+# Scratch & test dumps
+scratch/

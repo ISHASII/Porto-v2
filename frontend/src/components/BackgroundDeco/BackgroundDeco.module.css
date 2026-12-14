@@ -1,0 +1,344 @@
+/**
+ * ============================================================================
+ * BackgroundDeco Stylesheet (CSS Module)
+ * ============================================================================
+ * Komponen: Latar Belakang Gradasi Tetap, Tekstur Halus, & Jalur Dekorasi SVG
+ * Autentik dari chico.css baris 435–560 (100% konsisten visual).
+ */
+
+.bg {
+  width: 100%;
+  height: 100%;
+  min-height: 710px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 0;
+  background: linear-gradient(135deg, #eef2f6 0%, #f8fafc 45%, #e0e7ff 100%);
+}
+
+@media screen and (max-width: 767px) {
+  .bg {
+    background: linear-gradient(160deg, #eef2f6 0%, #f8fafc 45%, #e0e7ff 100%);
+  }
+}
+
+.bg::before {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: url(/assets/img/bg/bg_deco.png) repeat left top/auto;
+}
+
+/* Dekorasi Jalur SVG Cyber Circuit & Data Nodes (Pojok Kanan Atas) */
+.circuit,
+.heart {
+  width: 51%;
+  position: absolute;
+  right: -9%;
+  top: -1.6%;
+  transition: opacity 0.8s cubic-bezier(0.33, 1, 0.68, 1), filter 0.8s cubic-bezier(0.33, 1, 0.68, 1);
+  opacity: 0.85;
+  filter: blur(0);
+}
+
+:global(.is-active) .circuit,
+:global(.is-active) .heart,
+.isActive .circuit,
+.isActive .heart {
+  opacity: 1;
+  filter: blur(0);
+}
+
+.waveMain,
+.circuitMain,
+.heartItem01 {
+  isolation: isolate;
+  opacity: 0.65;
+  stroke: #ffffff;
+  stroke-width: 9px;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.waveSecondary,
+.circuitSecondary,
+.heartItem02 {
+  opacity: 0.45;
+  stroke: #ffffff;
+  stroke-width: 6px;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.waveClaw,
+.circuitAccent {
+  opacity: 0.55;
+  stroke: #ffffff;
+  stroke-width: 5px;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.waveMist,
+.circuitDashed {
+  opacity: 0.35;
+  stroke: #ffffff;
+  stroke-width: 3.5px;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.waveDropRing,
+.circuitNodeRing {
+  stroke: #ffffff;
+  stroke-width: 2px;
+  fill: rgba(255, 255, 255, 0.15);
+  opacity: 0.65;
+}
+
+.waveDrop,
+.circuitNodeCore {
+  fill: #ffffff;
+  opacity: 0.85;
+}
+
+@media screen and (max-width: 767px) {
+  .circuit,
+  .heart {
+    width: 78%;
+    max-width: 380px;
+    right: -83px;
+    bottom: -11px;
+    top: auto;
+  }
+}
+
+.circuit svg,
+.heart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Dekorasi Jalur SVG Cyber Circuit & Data Nodes (Pojok Kiri Bawah) */
+.line {
+  width: 51%;
+  position: absolute;
+  left: -9%;
+  bottom: -1.6%;
+  transition: opacity 0.8s cubic-bezier(0.33, 1, 0.68, 1), filter 0.8s cubic-bezier(0.33, 1, 0.68, 1);
+  opacity: 0.85;
+  filter: blur(0);
+}
+
+:global(.is-active) .line,
+.isActive .line {
+  opacity: 1;
+  filter: blur(0);
+}
+
+@media screen and (max-width: 767px) {
+  .line {
+    width: 78%;
+    max-width: 380px;
+    left: -83px;
+    bottom: -11px;
+    right: auto;
+  }
+}
+
+.line svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Siluet Ikonik Gunung Fuji (富士山) di Horizon */
+.fuji {
+  position: absolute;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 54%;
+  max-width: 760px;
+  min-width: 350px;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.92;
+  filter: drop-shadow(0 6px 20px rgba(30, 58, 138, 0.16));
+  transition: opacity 0.8s cubic-bezier(0.33, 1, 0.68, 1), transform 0.8s cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+:global(.is-active) .fuji,
+.isActive .fuji {
+  opacity: 1;
+}
+
+.fujiSvg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.fujiSlope {
+  transition: opacity 0.4s ease;
+}
+
+.fujiOutline {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 6px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.95;
+}
+
+.fujiSnow {
+  stroke: #ffffff;
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  opacity: 1;
+}
+
+.fujiRidge {
+  fill: none;
+  stroke: #60a5fa;
+  stroke-width: 2.5px;
+  stroke-linecap: round;
+  opacity: 0.65;
+}
+
+.fujiMist {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 5px;
+  stroke-linecap: round;
+  opacity: 0.85;
+}
+
+.fujiSunRing {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 2px;
+  stroke-dasharray: 6 5;
+  opacity: 0.75;
+}
+
+/* Gelombang Ombak Ukiyo-e Menyeluruh dari Kiri ke Kanan (Full-Width Seigaiha / Ryūsui Ocean Waves) */
+.bottomWaves {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 120px;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+  opacity: 0.92;
+  filter: drop-shadow(0 -4px 14px rgba(30, 58, 138, 0.12));
+  transition: opacity 0.8s cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+:global(.is-active) .bottomWaves,
+.isActive .bottomWaves {
+  opacity: 1;
+}
+
+.bottomWavesSvg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.waveTier1Fill {
+  opacity: 0.75;
+}
+
+.waveTier1Stroke {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 3.5px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.7;
+}
+
+.waveTier2Fill {
+  opacity: 0.8;
+}
+
+.waveTier2Stroke {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 4.5px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.92;
+}
+
+.waveTier2Ripple {
+  fill: none;
+  stroke: #93c5fd;
+  stroke-width: 3px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.75;
+}
+
+.waveTier3Fill {
+  opacity: 0.85;
+}
+
+.waveTier3Stroke {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 5px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.95;
+}
+
+.waveTier3Ripple {
+  fill: none;
+  stroke: #bfdbfe;
+  stroke-width: 3px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.8;
+}
+
+.wavePearlRing {
+  stroke: #ffffff;
+  stroke-width: 2px;
+  fill: rgba(255, 255, 255, 0.25);
+  opacity: 0.85;
+}
+
+.wavePearl {
+  fill: #ffffff;
+  opacity: 0.95;
+}
+
+@media screen and (max-width: 767px) {
+  .fuji {
+    width: 88%;
+    max-width: 440px;
+    bottom: 15px;
+    opacity: 0.88;
+  }
+
+  .bottomWaves {
+    height: 70px;
+    opacity: 0.88;
+  }
+}

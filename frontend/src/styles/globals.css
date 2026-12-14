@@ -1,0 +1,228 @@
+/**
+ * ============================================================================
+ * CHiCO with HoneyWorks Official Clone - Global Design Tokens & Base Styles
+ * ============================================================================
+ * File: src/styles/globals.css
+ * 
+ * Berkas ini menyediakan:
+ * 1. CSS Custom Properties (:root) untuk skema warna dual persona (cwhw & chico).
+ * 2. Reset stylesheet modern untuk konsistensi cross-browser.
+ * 3. Base typography setup untuk font Outfit & Noto Sans JP.
+ * 4. Utility breakpoint responsif (.is-pc, .is-sp).
+ */
+
+:root {
+  /* Palette: Base Colors */
+  --color-black: #433737;
+  --color-dark: #333333;
+  --color-white: #ffffff;
+  --color-bgwhite: rgba(255, 255, 255, 0.7);
+  --color-more: rgba(255, 255, 255, 0.8);
+  --color-bgitem: rgba(255, 255, 255, 0.2);
+  --color-whiteimage: #c8afb2;
+  --color-bgtw: #e1d4d5;
+  --color-gray: #eae8e3;
+
+  /* Dual Persona Brand Colors (Solid Biru Navy Theme) */
+  --color-pink: #1e3a8a;
+  --color-blue: #1e3a8a;
+  --color-navy: #1e3a8a;
+  --color-midnight: #172554;
+  --color-cobalt: #1e40af;
+  --color-pink-grad: 90deg, #1e3a8a 0%, #1e3a8a 100%;
+  --color-blue-grad: 90deg, #1e3a8a 0%, #1e3a8a 100%;
+
+  /* Signature Title Solid Navy (No degradation/gradient) */
+  --color-title-grad: #1e3a8a;
+
+  /* Typography Stack */
+  --font-noto: "Noto Sans JP", -apple-system, BlinkMacSystemFont, "Helvetica Neue", "游ゴシック", YuGothic, "ヒラギノ角ゴ ProN W3", Hiragino Kaku Gothic ProN, Arial, "メイリオ", Meiryo, sans-serif;
+  --font-outfit: "Outfit", var(--font-noto);
+}
+
+/* ============================================================================
+ * Modern Reset Stylesheet
+ * ============================================================================ */
+html,
+body,
+div,
+span,
+object,
+iframe,
+embed,
+main,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+blockquote,
+pre,
+a,
+abbr,
+address,
+cite,
+code,
+del,
+dfn,
+em,
+img,
+ins,
+kbd,
+q,
+samp,
+small,
+strong,
+sub,
+sup,
+var,
+b,
+u,
+i,
+dl,
+dt,
+dd,
+ol,
+ul,
+li,
+fieldset,
+form,
+label,
+legend,
+table,
+tbody,
+tfoot,
+thead,
+tr,
+th,
+td,
+caption,
+article,
+aside,
+canvas,
+details,
+figcaption,
+figure,
+footer,
+header,
+hgroup,
+menu,
+nav,
+section,
+summary,
+time,
+mark,
+audio,
+video,
+source {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  font-size: 100%;
+  vertical-align: middle;
+  background: transparent;
+  box-sizing: border-box;
+}
+
+article,
+aside,
+details,
+figcaption,
+figure,
+footer,
+header,
+hgroup,
+menu,
+nav,
+section {
+  display: block;
+}
+
+blockquote,
+q {
+  quotes: none;
+}
+
+a {
+  margin: 0;
+  padding: 0;
+  font-size: 100%;
+  vertical-align: baseline;
+  background: transparent;
+  text-decoration: none;
+  color: inherit;
+}
+
+ol,
+ul {
+  list-style: none;
+}
+
+html,
+body {
+  overflow-x: hidden;
+  max-width: 100vw;
+  scroll-behavior: smooth;
+}
+
+body {
+  line-height: 1;
+  font-family: var(--font-outfit);
+  color: var(--color-black);
+  background-color: #f7f6f5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body,
+button,
+input,
+select,
+textarea {
+  -webkit-text-size-adjust: 100%;
+  -moz-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  word-wrap: break-word;
+}
+
+/* ============================================================================
+ * Responsive Helpers (.is-pc / .is-sp)
+ * ============================================================================ */
+@media screen and (min-width: 768px) {
+  .is-pc {
+    display: block !important;
+  }
+
+  .is-sp {
+    display: none !important;
+  }
+
+  .is-pc-inline {
+    display: inline-block !important;
+  }
+
+  .is-sp-inline {
+    display: none !important;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  .is-pc {
+    display: none !important;
+  }
+
+  .is-sp {
+    display: block !important;
+  }
+
+  .is-pc-inline {
+    display: none !important;
+  }
+
+  .is-sp-inline {
+    display: inline-block !important;
+  }
+}

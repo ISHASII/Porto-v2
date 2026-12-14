@@ -1,0 +1,655 @@
+/**
+ * ============================================================================
+ * HeroKV Stylesheet (CSS Module)
+ * ============================================================================
+ * Komponen: Hero Key Visual di Bagian Paling Atas Beranda
+ * Memuat center artwork 1:1, floating dual persona switcher,
+ * SVG line deco, topic banner slider, navigasi menu kiri, dan scroll prompt.
+ */
+
+.kv {
+  padding: 16px;
+  width: 100%;
+  height: 100vh;
+  max-height: 920px;
+  min-height: 640px;
+  box-sizing: border-box;
+  position: relative;
+  margin-bottom: 100px;
+}
+
+@media screen and (max-width: 900px) {
+  .kv {
+    padding: 8px;
+    height: auto;
+    min-height: auto;
+    margin-bottom: 50px;
+  }
+}
+
+/* Inner Rounded Checkered Hero Card */
+.inner {
+  width: 100%;
+  height: 100%;
+  padding-top: 0;
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  background: url(/assets/img/bg/bg_check.png) repeat left top/40px #fcfcfc;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.03);
+  border: 1px solid rgba(225, 230, 240, 0.7);
+  opacity: 0;
+  transform: translateY(12px) scale(0.99);
+  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.isLoaded .inner {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+@media screen and (max-width: 900px) {
+  .inner {
+    height: auto;
+    min-height: 640px;
+    border-radius: 16px;
+    padding: 20px 12px 28px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+  }
+}
+
+/* Decorative SVG Gradient Paths */
+.deco {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1.2s ease-out 0.2s;
+}
+
+.isLoaded .deco {
+  opacity: 1;
+}
+
+.decoItem {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+
+.waveSvg,
+.circuitSvg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.waveMain,
+.circuitMain {
+  stroke-width: 8px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+
+.waveSecondary,
+.circuitSecondary {
+  stroke-width: 5px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+
+.waveClaw,
+.circuitAccent {
+  stroke-width: 4px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+
+.waveMist,
+.circuitDashed {
+  stroke-width: 3px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+
+.waveDrop,
+.circuitNodeCore {
+  fill: #38bdf8;
+  opacity: 0.85;
+}
+
+.waveDropRing,
+.circuitNodeRing {
+  stroke: #38bdf8;
+  stroke-width: 2px;
+  fill: rgba(56, 189, 248, 0.15);
+  opacity: 0.75;
+}
+
+/* Top-Left Brand Logo in Hero */
+.logo {
+  position: absolute;
+  top: 32px;
+  left: 36px;
+  z-index: 10;
+  width: 230px;
+  opacity: 0;
+  transform: translateY(-16px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.35s, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.35s;
+}
+
+.isLoaded .logo {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.logo img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+@media screen and (max-width: 900px) {
+  .logo {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: min(55vw, 160px);
+    margin: 8px auto 18px;
+    transform: none;
+  }
+
+  .isLoaded .logo {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+/* Center Key Visual Artwork Container */
+.imageContainer {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.93);
+  width: min(44vw, calc(100vh - 180px));
+  height: min(44vw, calc(100vh - 180px));
+  max-width: 560px;
+  max-height: 560px;
+  aspect-ratio: 1 / 1;
+  border-radius: 32px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+  z-index: 3;
+  opacity: 0;
+  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.25s, transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.25s, box-shadow 0.9s ease 0.25s;
+}
+
+.isLoaded .imageContainer {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+@media screen and (max-width: 900px) {
+  .imageContainer {
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
+    width: min(84vw, 300px);
+    height: auto;
+    border-radius: 0;
+    box-shadow: none;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .isLoaded .imageContainer {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+.slidesWrapper {
+  width: 100%;
+  height: 100%;
+  border-radius: 32px;
+  overflow: hidden;
+  position: relative;
+}
+
+@media screen and (max-width: 900px) {
+  .slidesWrapper {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    height: auto;
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.08);
+  }
+}
+
+.slide {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  transition: opacity 0.6s cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+.slide.isActive {
+  opacity: 1;
+}
+
+.slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Dual Persona Switcher Buttons */
+.pagination {
+  position: absolute;
+  bottom: 10px;
+  left: -18px;
+  transform: translateX(-100%) scale(0.9);
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 52px;
+  opacity: 0;
+  transition: opacity 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 0.5s, transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 0.5s;
+}
+
+.isLoaded .pagination {
+  opacity: 1;
+  transform: translateX(-100%) scale(1);
+}
+
+@media screen and (max-width: 900px) {
+  .pagination {
+    position: relative;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    transform: none;
+    flex-direction: row;
+    justify-content: center;
+    width: 100%;
+    margin-top: 14px;
+    margin-bottom: 0;
+    gap: 16px;
+    z-index: 5;
+  }
+
+  .isLoaded .pagination {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+.paginationItem {
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  overflow: visible;
+  cursor: pointer;
+  background: #ffffff;
+  box-shadow: 0 0 0 2px #ffffff, 0 0 0 3.5px rgba(30, 58, 138, 0.18), 0 2px 10px rgba(0, 0, 0, 0.12);
+  transition: all 0.3s cubic-bezier(0.33, 1, 0.68, 1);
+  transform: scale(0.95);
+  opacity: 0.78;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.paginationItem:hover {
+  transform: scale(1.04);
+  opacity: 1;
+  box-shadow: 0 0 0 2px #ffffff, 0 0 0 4.5px rgba(30, 58, 138, 0.35), 0 4px 14px rgba(0, 0, 0, 0.16);
+}
+
+.paginationItem.isActiveCwhw,
+.paginationItem.isActiveChico {
+  opacity: 1 !important;
+  box-shadow: 0 0 0 3.5px #ffffff, 0 0 0 7px #1e3a8a, 0 8px 24px rgba(30, 58, 138, 0.38) !important;
+  transform: scale(1.1) !important;
+  z-index: 5;
+}
+
+.paginationItem img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+/* Sidebar Menu (Bottom-Left) */
+.menu {
+  position: absolute;
+  bottom: 34px;
+  left: 36px;
+  z-index: 4;
+}
+
+@media screen and (max-width: 900px) {
+  .menu {
+    display: none;
+  }
+}
+
+.menuList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.menuItem {
+  margin-bottom: 11px;
+  opacity: 0;
+  transform: translateX(-14px);
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: calc(0.45s + var(--item-index, 0) * 0.05s);
+  position: relative;
+}
+
+.isLoaded .menuItem {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.menuItem:last-of-type {
+  margin-bottom: 0;
+}
+
+.menuLink {
+  font-family: var(--font-outfit);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  color: var(--color-black);
+  transition: color 0.25s ease;
+  display: inline-flex;
+  align-items: center;
+  position: relative;
+  text-decoration: none;
+  cursor: pointer;
+  padding: 3px 0;
+}
+
+/* Hitbox Stabilizer: Area hover luas & stabil untuk mencegah kedip/flicker */
+.menuLink::before {
+  content: "";
+  position: absolute;
+  inset: -4px -16px -4px -28px;
+  background: transparent;
+  z-index: 0;
+}
+
+.menuText {
+  display: inline-block;
+  position: relative;
+  z-index: 1;
+  transition: color 0.25s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), font-weight 0.2s ease;
+}
+
+/* Bunga Sakura Biru Elegan di Sebelah Kiri Teks (Aoi Sakura) */
+.sakuraIcon {
+  position: absolute;
+  left: -22px;
+  top: 50%;
+  transform: translateY(-50%) scale(0.4) rotate(-30deg);
+  width: 14px;
+  height: 14px;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+  filter: drop-shadow(0 1px 4px rgba(37, 99, 235, 0.35));
+  transition: opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.sakuraSvg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Hover Interaction: Solid & Stabil (Zero-Blink) */
+.menuLink:hover .sakuraIcon,
+.menuItem:hover .sakuraIcon {
+  opacity: 1;
+  transform: translateY(-50%) scale(1) rotate(0deg);
+}
+
+.menuLink:hover .menuText,
+.menuItem:hover .menuText {
+  color: #1e3a8a;
+  font-weight: 500;
+  transform: translateX(4px);
+}
+
+/* Topic Banner Slider (Bottom-Right) */
+.banner {
+  position: absolute;
+  bottom: 34px;
+  right: 36px;
+  width: 270px;
+  height: auto;
+  padding-top: 0;
+  z-index: 4;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.65s, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.65s;
+}
+
+.isLoaded .banner {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media screen and (max-width: 900px) {
+  .banner {
+    position: relative;
+    bottom: auto;
+    right: auto;
+    transform: none;
+    width: min(86vw, 300px);
+    margin: 22px auto 0;
+  }
+
+  .isLoaded .banner {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+.bannerDots {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 8px;
+  justify-content: flex-start;
+  padding-left: 2px;
+}
+
+.dot {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: #cccccc;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.dot.activeCwhw {
+  background-color: #1e3a8a;
+}
+
+.dot.activeChico {
+  background-color: #0f172a;
+}
+
+.bannerCard {
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+  position: relative;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  background-color: #f1f5f9;
+}
+
+.bannerSlide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.6s cubic-bezier(0.33, 1, 0.68, 1);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.bannerSlide.active {
+  opacity: 1;
+  pointer-events: auto;
+  z-index: 2;
+}
+
+.bannerSlide a {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.bannerSlide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.bannerCard:hover .bannerSlide.active img {
+  transform: scale(1.03);
+}
+
+/* Scroll Prompt (Bottom-Center) */
+.scroll {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%) translateY(10px);
+  z-index: 4;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  opacity: 0;
+  transition: opacity 0.7s ease-out 0.85s, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.85s;
+  user-select: none;
+}
+
+.isLoaded .scroll {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+@media screen and (max-width: 900px) {
+  .scroll {
+    position: relative;
+    bottom: auto;
+    left: auto;
+    transform: none;
+    margin: 20px auto 4px;
+  }
+
+  .isLoaded .scroll {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+.scroll:hover {
+  transform: translateX(-50%) translateY(-2px);
+}
+
+.scrollText {
+  font-family: var(--font-outfit), sans-serif;
+  font-size: 11.5px;
+  letter-spacing: 0.22em;
+  font-weight: 600;
+  color: #1e3a8a;
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.95), 0 0 14px rgba(255, 255, 255, 0.9);
+  transition: color 0.3s ease, letter-spacing 0.3s ease;
+  line-height: 1;
+}
+
+.scroll:hover .scrollText {
+  color: #2563eb;
+  letter-spacing: 0.26em;
+}
+
+.scrollArrow {
+  display: block;
+  color: #1e3a8a;
+  filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.95));
+  animation: scrollFloat 2.2s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+  transition: color 0.3s ease;
+}
+
+.scroll:hover .scrollArrow {
+  color: #2563eb;
+}
+
+@keyframes scrollFloat {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 0.75;
+  }
+  50% {
+    transform: translateY(6px);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inner,
+  .deco,
+  .logo,
+  .imageContainer,
+  .pagination,
+  .menuItem,
+  .banner,
+  .scroll {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .scrollArrow {
+    animation: none !important;
+    opacity: 0.8 !important;
+  }
+}

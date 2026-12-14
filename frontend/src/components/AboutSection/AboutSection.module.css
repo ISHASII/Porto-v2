@@ -1,0 +1,563 @@
+/**
+ * @file AboutSection.module.css
+ * @description Stylesheet untuk About Me section dengan estetika HoneyWorks.
+ * Mendukung dual persona, kartu berpola bg_check.png, dan animasi scroll reveal GPU-accelerated.
+ */
+
+.about {
+  width: 78.4%;
+  max-width: 1400px;
+  margin: 0 auto 160px;
+  position: relative;
+  z-index: 2;
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.about.inView {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media screen and (max-width: 900px) {
+  .about {
+    width: 92%;
+    margin-bottom: 100px;
+  }
+}
+
+/* Header Judul Section */
+.titleWrapper {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.titleGraphic {
+  display: inline-block;
+  position: relative;
+}
+
+.titleGraphic img {
+  height: 52px;
+  width: auto;
+  display: block;
+  margin: 0 auto 8px;
+}
+
+.titleText {
+  font-family: var(--font-outfit);
+  font-size: clamp(24px, 6.5vw, 42px);
+  font-weight: 300;
+  letter-spacing: 0.16em;
+  color: var(--color-black);
+  margin: 0;
+  white-space: nowrap;
+  word-break: keep-all;
+}
+
+@media screen and (max-width: 480px) {
+  .titleGraphic img {
+    height: 38px;
+  }
+  .titleText {
+    font-size: 24px;
+    letter-spacing: 0.12em;
+  }
+  .titleJp {
+    font-size: 11.5px;
+  }
+}
+
+@media screen and (max-width: 360px) {
+  .titleText {
+    font-size: 20px;
+    letter-spacing: 0.08em;
+  }
+}
+
+.titleJp {
+  font-family: var(--font-noto);
+  font-size: 13px;
+  letter-spacing: 0.15em;
+  color: var(--color-pink);
+  margin-top: 4px;
+  transition: color 0.4s ease;
+}
+
+.titleJp.isChico {
+  color: var(--color-blue);
+}
+
+/* Kartu Utama Berpola Checkered */
+.card {
+  background: url(/assets/img/bg/bg_check.png) repeat left top/40px #fcfcfc;
+  border-radius: 28px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+  padding: 40px 50px 50px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  border: 1.5px dashed rgba(30, 58, 138, 0.45);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  border-color: #1e3a8a;
+  box-shadow: 0 12px 32px rgba(30, 58, 138, 0.15);
+}
+
+/* Kanji Background Watermark */
+.kanjiWatermark {
+  position: absolute;
+  top: -15px;
+  right: 25px;
+  font-size: 130px;
+  font-weight: 900;
+  line-height: 1;
+  color: rgba(30, 58, 138, 0.05);
+  font-family: var(--font-noto);
+  pointer-events: none;
+  user-select: none;
+  transition: all 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 0;
+}
+
+.card:hover .kanjiWatermark {
+  color: rgba(30, 58, 138, 0.11);
+  transform: scale(1.06) rotate(3deg);
+}
+
+/* Seigaiha Traditional Wave Overlay */
+.seigaihaWave {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 190px;
+  height: 95px;
+  opacity: 0.12;
+  color: #1e3a8a;
+  pointer-events: none;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+  z-index: 0;
+}
+
+.card:hover .seigaihaWave {
+  opacity: 0.22;
+  transform: scale(1.05);
+}
+
+.seigaihaWave svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Card Header: Category & Hanko Seal */
+.cardHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+  padding-bottom: 8px;
+  border-bottom: 1.5px dotted rgba(30, 58, 138, 0.2);
+}
+
+.tagGroup {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.numeralTag {
+  font-family: var(--font-noto);
+  font-size: 11px;
+  font-weight: 700;
+  color: #1e3a8a;
+  background: rgba(30, 58, 138, 0.08);
+  padding: 2px 7px;
+  border-radius: 5px;
+  border: 1px solid rgba(30, 58, 138, 0.22);
+  letter-spacing: 0.05em;
+}
+
+.categoryTag {
+  font-family: var(--font-outfit);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 3px 10px;
+  border-radius: 20px;
+  background: #1e3a8a;
+  color: #ffffff;
+  text-transform: uppercase;
+}
+
+.categoryJpTag {
+  font-family: var(--font-noto);
+  font-size: 11px;
+  font-weight: 500;
+  color: #64748b;
+  letter-spacing: 0.04em;
+}
+
+/* Hanko Traditional Seal Stamp (朱色 / Cinnabar Vermilion) */
+.hankoSeal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(-3deg);
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  user-select: none;
+}
+
+.card:hover .hankoSeal {
+  transform: rotate(0deg) scale(1.08);
+}
+
+.hankoBorder {
+  border: 1.5px solid #dc2626;
+  border-radius: 4px;
+  padding: 2px 8px;
+  background: rgba(220, 38, 38, 0.04);
+  box-shadow: 0 0 0 1px rgba(220, 38, 38, 0.18) inset, 0 1px 3px rgba(220, 38, 38, 0.1);
+}
+
+.hankoText {
+  font-family: var(--font-noto), serif;
+  font-size: 12px;
+  font-weight: 800;
+  color: #dc2626;
+  letter-spacing: 0.12em;
+  line-height: 1.1;
+  text-shadow: 0 0 1px rgba(220, 38, 38, 0.3);
+}
+
+@media screen and (max-width: 992px) {
+  .card {
+    padding: 36px 20px;
+    gap: 24px;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .card {
+    padding: 24px 14px;
+    border-radius: 20px;
+    gap: 20px;
+  }
+  .avatarWrapper {
+    width: min(55vw, 180px);
+    height: min(55vw, 180px);
+  }
+  .avatarSwitcher {
+    gap: 12px;
+    margin-top: 12px;
+  }
+  .switchBtn {
+    width: 40px;
+    height: 40px;
+  }
+  .roleBadge {
+    margin-top: 12px;
+    font-size: 12px;
+    padding: 5px 16px;
+  }
+}
+
+.mainGrid {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 50px;
+  align-items: start;
+  width: 100%;
+}
+
+@media screen and (max-width: 992px) {
+  .mainGrid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+}
+
+/* Avatar / Profil Media */
+.avatarCol {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.avatarWrapper {
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  overflow: hidden;
+  position: relative;
+  border: 4px solid #ffffff;
+  box-shadow: 0 8px 24px rgba(30, 58, 138, 0.25);
+  transition: border-color 0.4s ease, box-shadow 0.4s ease, transform 0.4s ease;
+}
+
+.avatarWrapper.isChico {
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.25);
+}
+
+.avatarWrapper:hover {
+  transform: scale(1.03);
+}
+
+.avatarImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Dual Persona Avatar Switcher */
+.avatarSwitcher {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 16px;
+  z-index: 2;
+}
+
+.switchBtn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  overflow: visible;
+  cursor: pointer;
+  border: none;
+  padding: 0;
+  background: #ffffff;
+  box-shadow: 0 0 0 2px #ffffff, 0 0 0 3.5px rgba(30, 58, 138, 0.18), 0 2px 8px rgba(0, 0, 0, 0.12);
+  transition: transform 0.3s cubic-bezier(0.33, 1, 0.68, 1), box-shadow 0.3s ease, opacity 0.3s ease, filter 0.3s ease;
+  transform: scale(0.92);
+  opacity: 0.72;
+  filter: grayscale(10%);
+}
+
+.switchBtn img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+}
+
+.switchBtn:hover {
+  opacity: 1;
+  transform: scale(1.02);
+  filter: none;
+  box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px rgba(30, 58, 138, 0.3), 0 3px 10px rgba(0, 0, 0, 0.16);
+}
+
+.switchActive {
+  box-shadow: 0 0 0 3px #ffffff, 0 0 0 6px #1e3a8a, 0 6px 18px rgba(30, 58, 138, 0.35) !important;
+  transform: scale(1.1) !important;
+  opacity: 1 !important;
+  filter: none !important;
+  z-index: 2;
+}
+
+.switchActive:hover {
+  transform: scale(1.1) !important;
+}
+
+.roleBadge {
+  margin-top: 14px;
+  display: inline-block;
+  padding: 6px 20px;
+  border-radius: 30px;
+  font-family: var(--font-outfit);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: #ffffff;
+  background: #1e3a8a;
+  box-shadow: 0 4px 12px rgba(30, 58, 138, 0.25);
+  transition: background 0.4s ease, box-shadow 0.4s ease;
+}
+
+.roleBadge.isChico {
+  background: #1e3a8a;
+  box-shadow: 0 4px 12px rgba(30, 58, 138, 0.25);
+}
+
+/* Konten Teks Bio */
+.bioCol {
+  display: flex;
+  flex-direction: column;
+}
+
+.intro {
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.6;
+  color: var(--color-black);
+  margin-bottom: 18px;
+  letter-spacing: 0.02em;
+}
+
+@media screen and (max-width: 767px) {
+  .intro {
+    font-size: 17px;
+  }
+}
+
+.paragraph {
+  font-size: 15px;
+  line-height: 1.85;
+  color: #555555;
+  margin-bottom: 16px;
+}
+
+/* Grid Quick Stats (2 Card: Years Experience & Completed Projects) */
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  max-width: 440px;
+  gap: 16px;
+  margin: 26px 0 12px;
+}
+
+@media screen and (max-width: 767px) {
+  .statsGrid {
+    grid-template-columns: repeat(2, 1fr);
+    max-width: 100%;
+    gap: 12px;
+  }
+}
+
+.statItem {
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 16px;
+  padding: 16px 12px;
+  text-align: center;
+  border: 1px solid rgba(30, 58, 138, 0.2);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.statItem.isChico {
+  border-color: rgba(15, 23, 42, 0.25);
+}
+
+.statItem:hover {
+  transform: translateY(-3px);
+  border-color: var(--color-pink);
+}
+
+.statItem.isChico:hover {
+  border-color: var(--color-blue);
+}
+
+.statValue {
+  font-family: var(--font-outfit);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--color-pink);
+  line-height: 1.2;
+}
+
+.statValue.isChico {
+  color: var(--color-blue);
+}
+
+.statLabel {
+  font-size: 12px;
+  color: #666666;
+  margin-top: 4px;
+  letter-spacing: 0.04em;
+}
+
+/* Highlights List (Membentang penuh ke kiri memenuhi lebar kartu) */
+.highlightsList {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  margin-top: 4px;
+}
+
+.highlightItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 16px 24px;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 16px;
+  border: 1.5px dashed rgba(30, 58, 138, 0.45);
+  box-shadow: 0 4px 14px rgba(30, 58, 138, 0.06);
+  width: 100%;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease, border-color 0.3s ease;
+}
+
+.highlightItem:hover {
+  transform: translateY(-2px);
+  background: #ffffff;
+  border-color: #1e3a8a;
+  box-shadow: 0 8px 24px rgba(30, 58, 138, 0.16);
+}
+
+.highlightItem.isChico {
+  border-color: rgba(15, 23, 42, 0.45);
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+}
+
+.highlightItem.isChico:hover {
+  border-color: #0f172a;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.16);
+}
+
+.highlightBullet {
+  color: #1e3a8a;
+  font-size: 18px;
+  line-height: 1.2;
+  margin-top: 2px;
+  flex-shrink: 0;
+  transition: color 0.4s ease, transform 0.3s ease;
+}
+
+.highlightItem:hover .highlightBullet {
+  transform: scale(1.2);
+}
+
+.highlightItem.isChico .highlightBullet {
+  color: #0f172a;
+}
+
+.highlightContent {
+  flex: 1;
+}
+
+.highlightTitle {
+  font-weight: 600;
+  font-size: 15.5px;
+  color: var(--color-black);
+  margin-bottom: 3px;
+  letter-spacing: 0.02em;
+}
+
+.highlightDesc {
+  font-size: 14px;
+  color: #555555;
+  line-height: 1.65;
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .about {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+

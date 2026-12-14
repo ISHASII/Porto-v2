@@ -1,0 +1,547 @@
+/**
+ * @file ExperienceSection.module.css
+ * @description Stylesheet untuk Experience section bergaya rekam jejak tur konser HoneyWorks.
+ */
+
+.experience {
+  width: 78.4%;
+  max-width: 1400px;
+  margin: 0 auto 160px;
+  position: relative;
+  z-index: 2;
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.experience.inView {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media screen and (max-width: 900px) {
+  .experience {
+    width: 92%;
+    margin-bottom: 100px;
+  }
+}
+
+/* Header Judul Section */
+.titleWrapper {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.titleGraphic {
+  display: inline-block;
+  position: relative;
+}
+
+.titleGraphic img {
+  height: 52px;
+  width: auto;
+  display: block;
+  margin: 0 auto 8px;
+}
+
+.titleText {
+  font-family: var(--font-outfit);
+  font-size: clamp(24px, 6.5vw, 42px);
+  font-weight: 300;
+  letter-spacing: 0.16em;
+  color: var(--color-black);
+  margin: 0;
+  white-space: nowrap;
+  word-break: keep-all;
+}
+
+@media screen and (max-width: 480px) {
+  .titleGraphic img {
+    height: 38px;
+  }
+  .titleText {
+    font-size: 24px;
+    letter-spacing: 0.12em;
+  }
+  .titleJp {
+    font-size: 11.5px;
+  }
+}
+
+@media screen and (max-width: 360px) {
+  .titleText {
+    font-size: 20px;
+    letter-spacing: 0.08em;
+  }
+}
+
+.titleJp {
+  font-family: var(--font-noto);
+  font-size: 13px;
+  letter-spacing: 0.15em;
+  color: var(--color-pink);
+  margin-top: 4px;
+  transition: color 0.4s ease;
+}
+
+.titleJp.isChico {
+  color: var(--color-blue);
+}
+
+/* Kartu Pengalaman */
+.expCard {
+  background: url(/assets/img/bg/bg_check.png) repeat left top/40px #fcfcfc;
+  border-radius: 28px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+  padding: 60px 45px 32px;
+  position: relative;
+  border: 1.5px dashed rgba(30, 58, 138, 0.45);
+  margin-top: 48px;
+  margin-bottom: 56px;
+  overflow: visible;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.expCard:hover {
+  transform: translateY(-3px);
+  border-color: #1e3a8a;
+  box-shadow: 0 12px 32px rgba(30, 58, 138, 0.15);
+}
+
+.expCard.isChico {
+  border-color: rgba(30, 58, 138, 0.45);
+}
+
+.expCard.isChico:hover {
+  border-color: #1e3a8a;
+  box-shadow: 0 12px 32px rgba(30, 58, 138, 0.15);
+}
+
+/* Kanji Background Watermark */
+.kanjiWatermark {
+  position: absolute;
+  top: -10px;
+  right: 20px;
+  font-size: 110px;
+  font-weight: 900;
+  line-height: 1;
+  color: rgba(30, 58, 138, 0.05);
+  font-family: var(--font-noto);
+  pointer-events: none;
+  user-select: none;
+  transition: all 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 0;
+}
+
+.expCard:hover .kanjiWatermark {
+  color: rgba(30, 58, 138, 0.11);
+  transform: scale(1.06) rotate(3deg);
+}
+
+/* Seigaiha Traditional Wave Overlay */
+.seigaihaWave {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 170px;
+  height: 85px;
+  opacity: 0.12;
+  color: #1e3a8a;
+  pointer-events: none;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+  z-index: 0;
+  border-bottom-right-radius: 26px;
+  overflow: hidden;
+}
+
+.expCard:hover .seigaihaWave {
+  opacity: 0.22;
+  transform: scale(1.05);
+}
+
+.seigaihaWave svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Card Header: Category & Hanko Seal */
+.cardHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+  margin-bottom: 22px;
+}
+
+.tagGroup {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.numeralTag {
+  font-family: var(--font-noto);
+  font-size: 11px;
+  font-weight: 700;
+  color: #1e3a8a;
+  background: rgba(30, 58, 138, 0.08);
+  padding: 2px 7px;
+  border-radius: 5px;
+  border: 1px solid rgba(30, 58, 138, 0.22);
+  letter-spacing: 0.05em;
+}
+
+.categoryTag {
+  font-family: var(--font-outfit);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 3px 10px;
+  border-radius: 20px;
+  background: #1e3a8a;
+  color: #ffffff;
+  text-transform: uppercase;
+}
+
+.categoryJpTag {
+  font-family: var(--font-noto);
+  font-size: 11px;
+  font-weight: 500;
+  color: #64748b;
+  letter-spacing: 0.04em;
+}
+
+/* Hanko Traditional Seal Stamp (朱色 / Cinnabar Vermilion) */
+.hankoSeal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(-3deg);
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  user-select: none;
+}
+
+.expCard:hover .hankoSeal {
+  transform: rotate(0deg) scale(1.08);
+}
+
+.hankoBorder {
+  border: 1.5px solid #dc2626;
+  border-radius: 4px;
+  padding: 2px 8px;
+  background: rgba(220, 38, 38, 0.04);
+  box-shadow: 0 0 0 1px rgba(220, 38, 38, 0.18) inset, 0 1px 3px rgba(220, 38, 38, 0.1);
+}
+
+.hankoText {
+  font-family: var(--font-noto), serif;
+  font-size: 12px;
+  font-weight: 800;
+  color: #dc2626;
+  letter-spacing: 0.12em;
+  line-height: 1.1;
+  text-shadow: 0 0 1px rgba(220, 38, 38, 0.3);
+}
+
+/* Card Footer */
+.cardFooter {
+  font-family: var(--font-outfit);
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1.5px dotted rgba(30, 58, 138, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  position: relative;
+  z-index: 1;
+}
+
+.statusGroup {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.levelMeter {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.pipFilled {
+  width: 14px;
+  height: 4.5px;
+  border-radius: 2px;
+  background: #1e3a8a;
+  display: inline-block;
+}
+
+.statusText {
+  font-family: var(--font-outfit);
+  font-size: 13px;
+  font-weight: 600;
+  color: #1e3a8a;
+  letter-spacing: 0.03em;
+}
+
+.provenTag {
+  font-family: var(--font-noto);
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #475569;
+  background: rgba(241, 245, 249, 0.95);
+  border: 1px solid rgba(203, 213, 225, 0.9);
+  padding: 3px 9px;
+  border-radius: 4px;
+  letter-spacing: 0.05em;
+}
+
+@media screen and (max-width: 767px) {
+  .expCard {
+    padding: 44px 14px 20px;
+    margin-top: 36px;
+    margin-bottom: 48px;
+    border-radius: 20px;
+  }
+}
+
+/* Kapsul Header Melayang (Solid Navy Blue) */
+.capsuleHead {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 82%;
+  max-width: 760px;
+  padding: 14px 28px;
+  border-radius: 50px;
+  text-align: center;
+  color: #ffffff;
+  background: #1e3a8a;
+  box-shadow: 0 6px 20px rgba(30, 58, 138, 0.3);
+  transition: background 0.4s ease, box-shadow 0.4s ease;
+  z-index: 10;
+}
+
+.capsuleHead.isChico {
+  background: #1e3a8a;
+  box-shadow: 0 6px 20px rgba(30, 58, 138, 0.3);
+}
+
+.companyTitle {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  display: block;
+}
+
+.roleSubtitle {
+  font-size: 13px;
+  font-weight: 400;
+  opacity: 0.95;
+  margin-top: 3px;
+  display: block;
+}
+
+@media screen and (max-width: 767px) {
+  .capsuleHead {
+    width: 94%;
+    padding: 8px 12px;
+    border-radius: 20px;
+  }
+  .companyTitle {
+    font-size: 13px;
+    line-height: 1.35;
+  }
+  .roleSubtitle {
+    font-size: 11px;
+    line-height: 1.3;
+    margin-top: 2px;
+  }
+}
+
+/* Meta Baris Info */
+.metaBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 18px;
+  border-bottom: 1.5px dotted rgba(30, 58, 138, 0.25);
+  margin-bottom: 18px;
+  font-size: 14px;
+  color: #666666;
+  transition: border-bottom-color 0.4s ease;
+}
+
+.metaBar.isChico {
+  border-bottom-color: #c7d2fe;
+}
+
+@media screen and (max-width: 767px) {
+  .metaBar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+}
+
+.periodBadge {
+  font-family: var(--font-outfit);
+  font-weight: 500;
+  color: var(--color-black);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.locationBadge {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #777777;
+  font-size: 13.5px;
+}
+
+.metaIcon {
+  color: var(--color-pink);
+  flex-shrink: 0;
+  transition: color 0.4s ease;
+}
+
+.expCard.isChico .metaIcon {
+  color: var(--color-blue);
+}
+
+/* Poin Tanggung Jawab */
+.respList {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.respItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: #444444;
+}
+
+.respBullet {
+  color: var(--color-pink);
+  margin-top: 5px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.4s ease;
+}
+
+.respBulletIcon {
+  display: block;
+}
+
+.expCard.isChico .respBullet {
+  color: var(--color-blue);
+}
+
+/* Tags Teknologi */
+.techTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 16px;
+  border-top: 1.5px dotted rgba(30, 58, 138, 0.25);
+}
+
+.techTags.isChico {
+  border-top-color: rgba(15, 23, 42, 0.25);
+}
+
+.tagPill {
+  font-family: var(--font-outfit);
+  font-size: 12.5px;
+  font-weight: 500;
+  padding: 4px 14px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(30, 58, 138, 0.35);
+  color: #1e3a8a;
+  transition: all 0.3s ease;
+}
+
+.tagPill.isChico {
+  border-color: rgba(15, 23, 42, 0.4);
+  color: #0f172a;
+}
+
+.tagPill:hover {
+  background: #1e3a8a;
+  color: #ffffff;
+}
+
+.tagPill.isChico:hover {
+  background: #0f172a;
+  color: #ffffff;
+}
+
+/* Pill Button */
+.more {
+  text-align: center;
+  margin: 20px auto 0;
+}
+
+.moreLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 32px;
+  background-color: rgba(255, 255, 255, 0.95);
+  border-radius: 50px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+  border: 1px solid rgba(220, 225, 235, 0.7);
+  color: #433737;
+  font-family: var(--font-outfit);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.moreLink:hover {
+  background-color: #ffffff;
+  border-color: var(--color-pink);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(30, 58, 138, 0.15);
+  color: var(--color-pink);
+}
+
+.moreLink.isChico:hover {
+  border-color: var(--color-blue);
+  box-shadow: 0 6px 20px rgba(91, 181, 222, 0.15);
+  color: var(--color-blue);
+}
+
+.morePlus {
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .experience {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
